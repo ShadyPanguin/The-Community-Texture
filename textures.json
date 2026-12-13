@@ -64,12 +64,38 @@
       "id": "custom-clouds",
       "name": "Custom Clouds",
       "category": "Environment",
-      "description": "Custom cloud appearance.",
+      "description": "Writes 'Melon' in the clouds",
       "preview": "textures/environment/clouds.png",
       "files": [
         {
           "source": "textures/environment/clouds.png",
           "target": "assets/minecraft/textures/environment/clouds.png"
+        }
+      ]
+    },
+    {
+      "id": "custom-turtle",
+      "name": "Turtle",
+      "category": "Entities",
+      "description": "Custom turtle mob texture.",
+      "preview": "textures/entities/turtle.png",
+      "files": [
+        {
+          "source": "textures/entities/turtle.png",
+          "target": "assets/minecraft/textures/entity/turtle/big_sea_turtle.png"
+        }
+      ]
+    },
+    {
+      "id": "villager-diamond",
+      "name": "Villager Diamond Level",
+      "category": "Entities",
+      "description": "Custom diamond-level villager profession badge.",
+      "preview": "textures/entities/diamond.png",
+      "files": [
+        {
+          "source": "textures/entities/diamond.png",
+          "target": "assets/minecraft/textures/entity/villager/profession_level/diamond.png"
         }
       ]
     }
