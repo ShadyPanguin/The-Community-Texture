@@ -1,0 +1,17 @@
+THE COMMUNITY TEXTURE - FIRST 5 ITEM FILES
+
+This update adds four selectable options backed by five PNG files.
+
+UPLOAD TO YOUR EXISTING GITHUB REPOSITORY:
+- textures.json (replace the old one)
+- textures/items/ (upload the whole folder, preserving its folder structure)
+
+Keep your existing index.html and logo.png unchanged. The two original demo entries will be replaced by these four real options.
+
+IMPORTANT MINECRAFT VERSION NOTE:
+- packFormat 15 is a legacy example for Java 1.20/1.20.1. Change it to the correct metadata for the Minecraft Java version you support before sharing downloads. Newer releases may require additional metadata fields.
+- The helmet armor layer is mapped to the older assets/minecraft/textures/models/armor/turtle_helmet_layer_0.png location. Newer Minecraft releases use equipment asset layouts and may need additional equipment definitions or different paths.
+- The item PNG names and target paths are based on the files you supplied, but may need adaptation to your actual target Minecraft version.
+- If these are from a pack with custom item models, overrides, or other dependent files, those dependencies must also be added for full functionality.
+
+After uploading, refresh the site. You should see four cards. Test the resulting ZIP in your target Minecraft version.

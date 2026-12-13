@@ -1,32 +1,62 @@
 {
   "siteName": "The Community Texture",
-  "packDescription": "All things Minecraft Textures for Java Edition of Minecraft",
-  "minecraftVersionLabel": "Set your supported Java version",
+  "packDescription": "Custom textures from The Community Texture",
+  "minecraftVersionLabel": "Minecraft Java (verify version)",
   "packFormat": 15,
   "textures": [
     {
-      "id": "demo-a",
-      "name": "Sample: Stone Detail",
-      "category": "Blocks",
-      "description": "Demo option. Replace with your own texture files.",
-      "preview": "",
+      "id": "carrot-on-a-stick",
+      "name": "Carrot on a Stick",
+      "category": "Items & Equipment",
+      "description": "Custom carrot on a stick appearance.",
+      "preview": "textures/items/carrot_on_a_stick.png",
       "files": [
         {
-          "source": "textures/demo-a.png",
-          "target": "assets/minecraft/textures/block/stone.png"
+          "source": "textures/items/carrot_on_a_stick.png",
+          "target": "assets/minecraft/textures/item/carrot_on_a_stick.png"
         }
       ]
     },
     {
-      "id": "demo-b",
-      "name": "Sample: Dirt Detail",
-      "category": "Blocks",
-      "description": "Demo option. Replace with your own texture files.",
-      "preview": "",
+      "id": "turtle-egg",
+      "name": "Turtle Egg",
+      "category": "Items & Equipment",
+      "description": "Custom turtle egg item appearance.",
+      "preview": "textures/items/turtle_egg.png",
       "files": [
         {
-          "source": "textures/demo-b.png",
-          "target": "assets/minecraft/textures/block/dirt.png"
+          "source": "textures/items/turtle_egg.png",
+          "target": "assets/minecraft/textures/item/turtle_egg.png"
+        }
+      ]
+    },
+    {
+      "id": "turtle-helmet",
+      "name": "Turtle Helmet",
+      "category": "Items & Equipment",
+      "description": "Custom helmet icon and equipped armor texture.",
+      "preview": "textures/items/turtle_helmet.png",
+      "files": [
+        {
+          "source": "textures/items/turtle_helmet.png",
+          "target": "assets/minecraft/textures/item/turtle_helmet.png"
+        },
+        {
+          "source": "textures/items/turtle_helmet_layer_0.png",
+          "target": "assets/minecraft/textures/models/armor/turtle_helmet_layer_0.png"
+        }
+      ]
+    },
+    {
+      "id": "turtle-scute",
+      "name": "Turtle Scute",
+      "category": "Items & Equipment",
+      "description": "Custom turtle scute appearance.",
+      "preview": "textures/items/turtle_scute.png",
+      "files": [
+        {
+          "source": "textures/items/turtle_scute.png",
+          "target": "assets/minecraft/textures/item/turtle_scute.png"
         }
       ]
     }
