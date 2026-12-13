@@ -98,32 +98,6 @@
           "target": "assets/minecraft/textures/entity/villager/profession_level/diamond.png"
         }
       ]
-    },
-    {
-      "id": "villager-emerald",
-      "name": "Villager Emerald Level",
-      "category": "Entities",
-      "description": "Custom emerald-level villager profession badge.",
-      "preview": "textures/entities/emerald.png",
-      "files": [
-        {
-          "source": "textures/entities/emerald.png",
-          "target": "assets/minecraft/textures/entity/villager/profession_level/emerald.png"
-        }
-      ]
-    },
-    {
-      "id": "villager-gold",
-      "name": "Villager Gold Level",
-      "category": "Entities",
-      "description": "Custom gold-level villager profession badge.",
-      "preview": "textures/entities/gold.png",
-      "files": [
-        {
-          "source": "textures/entities/gold.png",
-          "target": "assets/minecraft/textures/entity/villager/profession_level/gold.png"
-        }
-      ]
     }
   ]
 }
