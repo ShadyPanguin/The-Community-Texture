@@ -1,0 +1,34 @@
+{
+  "siteName": "Fox Textures",
+  "packDescription": "A custom selection of Fox Textures",
+  "minecraftVersionLabel": "Set your supported Java version",
+  "packFormat": 15,
+  "textures": [
+    {
+      "id": "demo-a",
+      "name": "Sample: Stone Detail",
+      "category": "Blocks",
+      "description": "Demo option. Replace with your own texture files.",
+      "preview": "",
+      "files": [
+        {
+          "source": "textures/demo-a.png",
+          "target": "assets/minecraft/textures/block/stone.png"
+        }
+      ]
+    },
+    {
+      "id": "demo-b",
+      "name": "Sample: Dirt Detail",
+      "category": "Blocks",
+      "description": "Demo option. Replace with your own texture files.",
+      "preview": "",
+      "files": [
+        {
+          "source": "textures/demo-b.png",
+          "target": "assets/minecraft/textures/block/dirt.png"
+        }
+      ]
+    }
+  ]
+}
