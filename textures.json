@@ -1,1 +1,220 @@
-{"siteName":"The Community Texture","packDescription":"Custom textures from The Community Texture","minecraftVersionLabel":"Minecraft Java (verify version)","packFormat":15,"textures":[{"id":"carrot-on-a-stick","name":"Carrot on a Stick","category":"Items & Equipment","description":"Custom carrot on a stick appearance.","preview":"textures/items/carrot_on_a_stick.png","files":[{"source":"textures/items/carrot_on_a_stick.png","target":"assets/minecraft/textures/item/carrot_on_a_stick.png"}]},{"id":"turtle-egg","name":"Turtle Egg","category":"Items & Equipment","description":"Custom turtle egg item appearance.","preview":"textures/items/turtle_egg.png","files":[{"source":"textures/items/turtle_egg.png","target":"assets/minecraft/textures/item/turtle_egg.png"}]},{"id":"turtle-helmet","name":"Turtle Helmet","category":"Items & Equipment","description":"Custom helmet icon and equipped armor texture.","preview":"textures/items/turtle_helmet.png","files":[{"source":"textures/items/turtle_helmet.png","target":"assets/minecraft/textures/item/turtle_helmet.png"},{"source":"textures/items/turtle_helmet_layer_0.png","target":"assets/minecraft/textures/models/armor/turtle_helmet_layer_0.png"}]},{"id":"turtle-scute","name":"Turtle Scute","category":"Items & Equipment","description":"Custom turtle scute appearance.","preview":"textures/items/turtle_scute.png","files":[{"source":"textures/items/turtle_scute.png","target":"assets/minecraft/textures/item/turtle_scute.png"}]},{"id":"custom-clouds","name":"Custom Clouds","category":"Environment","description":"Writes 'Melon' in the clouds","preview":"textures/environment/clouds.png","files":[{"source":"textures/environment/clouds.png","target":"assets/minecraft/textures/environment/clouds.png"}]},{"id":"custom-turtle","name":"Turtle","category":"Entities","description":"Custom turtle mob texture.","preview":"textures/entities/turtle.png","files":[{"source":"textures/entities/turtle.png","target":"assets/minecraft/textures/entity/turtle/big_sea_turtle.png"}]},{"id":"villager-diamond","name":"Villager Diamond Level","category":"Entities","description":"Custom diamond-level villager profession badge.","preview":"textures/entities/diamond.png","files":[{"source":"textures/entities/diamond.png","target":"assets/minecraft/textures/entity/villager/profession_level/diamond.png"}]},{"id":"villager-emerald","name":"Villager Emerald Level","category":"Entities","description":"Custom emerald-level villager profession badge.","preview":"textures/entities/emerald.png","files":[{"source":"textures/entities/emerald.png","target":"assets/minecraft/textures/entity/villager/profession_level/emerald.png"}]},{"id":"villager-gold","name":"Villager Gold Level","category":"Entities","description":"Custom gold-level villager profession badge.","preview":"textures/entities/gold.png","files":[{"source":"textures/entities/gold.png","target":"assets/minecraft/textures/entity/villager/profession_level/gold.png"}]},{"id":"new-black-concrete","name":"Black Concrete","category":"Blocks","description":"Custom black concrete block texture.","preview":"black_concrete.png","files":[{"source":"black_concrete.png","target":"assets/minecraft/textures/block/black_concrete.png"}]},{"id":"new-elytra","name":"Elytra","category":"Items & Equipment","description":"Custom elytra wing texture.","preview":"elytra.png","files":[{"source":"elytra.png","target":"assets/minecraft/textures/entity/elytra.png"}]},{"id":"new-pigscene","name":"Pigscene Painting","category":"Paintings","description":"Custom pigscene painting texture.","preview":"pigscene.png","files":[{"source":"pigscene.png","target":"assets/minecraft/textures/painting/pigscene.png"}]},{"id":"new-rain","name":"Rain","category":"Environment","description":"Custom rain texture; compatibility varies by version.","preview":"rain-.png","files":[{"source":"rain-.png","target":"assets/minecraft/textures/environment/rain.png"}]},{"id":"new-turtle-egg-block","name":"Turtle Egg (Block)","category":"Blocks","description":"Alternate turtle egg block texture.","preview":"turtle_egg%20%281%29.png","files":[{"source":"turtle_egg%20%281%29.png","target":"assets/minecraft/textures/block/turtle_egg.png"}]},{"id":"new-turtle-layer-1","name":"Turtle Armor Layer 1","category":"Items & Equipment","description":"Custom turtle armor layer; verify version compatibility.","preview":"turtle_layer_1.png","files":[{"source":"turtle_layer_1.png","target":"assets/minecraft/textures/models/armor/turtle_layer_1.png"}]},{"id":"new-wither-painting","name":"Wither Painting","category":"Paintings","description":"Custom wither painting texture.","preview":"wither.png","files":[{"source":"wither.png","target":"assets/minecraft/textures/painting/wither.png"}]}]}
+{
+  "siteName": "The Community Texture",
+  "packDescription": "Custom textures from The Community Texture",
+  "minecraftVersionLabel": "Minecraft Java (verify version)",
+  "packFormat": 15,
+  "textures": [
+    {
+      "id": "carrot-on-a-stick",
+      "name": "Carrot on a Stick",
+      "category": "Items & Equipment",
+      "description": "Custom carrot on a stick appearance.",
+      "preview": "textures/item/carrot_on_a_stick.png",
+      "files": [
+        {
+          "source": "textures/item/carrot_on_a_stick.png",
+          "target": "assets/minecraft/textures/item/carrot_on_a_stick.png"
+        }
+      ]
+    },
+    {
+      "id": "turtle-egg",
+      "name": "Turtle Egg",
+      "category": "Items & Equipment",
+      "description": "Custom turtle egg item appearance.",
+      "preview": "textures/item/turtle_egg.png",
+      "files": [
+        {
+          "source": "textures/item/turtle_egg.png",
+          "target": "assets/minecraft/textures/item/turtle_egg.png"
+        }
+      ]
+    },
+    {
+      "id": "turtle-helmet",
+      "name": "Turtle Helmet",
+      "category": "Items & Equipment",
+      "description": "Custom helmet icon and equipped armor texture.",
+      "preview": "textures/item/turtle_helmet.png",
+      "files": [
+        {
+          "source": "textures/item/turtle_helmet.png",
+          "target": "assets/minecraft/textures/item/turtle_helmet.png"
+        },
+        {
+          "source": "textures/entity/equipment/turtle_helmet_layer_0.png",
+          "target": "assets/minecraft/textures/models/armor/turtle_helmet_layer_0.png"
+        }
+      ]
+    },
+    {
+      "id": "turtle-scute",
+      "name": "Turtle Scute",
+      "category": "Items & Equipment",
+      "description": "Custom turtle scute appearance.",
+      "preview": "textures/item/turtle_scute.png",
+      "files": [
+        {
+          "source": "textures/item/turtle_scute.png",
+          "target": "assets/minecraft/textures/item/turtle_scute.png"
+        }
+      ]
+    },
+    {
+      "id": "custom-clouds",
+      "name": "Custom Clouds",
+      "category": "Environment",
+      "description": "Writes 'Melon' in the clouds",
+      "preview": "textures/environment/clouds.png",
+      "files": [
+        {
+          "source": "textures/environment/clouds.png",
+          "target": "assets/minecraft/textures/environment/clouds.png"
+        }
+      ]
+    },
+    {
+      "id": "custom-turtle",
+      "name": "Turtle",
+      "category": "Entities",
+      "description": "Custom turtle mob texture.",
+      "preview": "textures/entity/turtle/big_sea_turtle.png",
+      "files": [
+        {
+          "source": "textures/entity/turtle/big_sea_turtle.png",
+          "target": "assets/minecraft/textures/entity/turtle/big_sea_turtle.png"
+        }
+      ]
+    },
+    {
+      "id": "villager-diamond",
+      "name": "Villager Diamond Level",
+      "category": "Entities",
+      "description": "Custom diamond-level villager profession badge.",
+      "preview": "textures/entity/villager/profession_level/diamond.png",
+      "files": [
+        {
+          "source": "textures/entity/villager/profession_level/diamond.png",
+          "target": "assets/minecraft/textures/entity/villager/profession_level/diamond.png"
+        }
+      ]
+    },
+    {
+      "id": "villager-emerald",
+      "name": "Villager Emerald Level",
+      "category": "Entities",
+      "description": "Custom emerald-level villager profession badge.",
+      "preview": "textures/entity/villager/profession_level/emerald.png",
+      "files": [
+        {
+          "source": "textures/entity/villager/profession_level/emerald.png",
+          "target": "assets/minecraft/textures/entity/villager/profession_level/emerald.png"
+        }
+      ]
+    },
+    {
+      "id": "villager-gold",
+      "name": "Villager Gold Level",
+      "category": "Entities",
+      "description": "Custom gold-level villager profession badge.",
+      "preview": "textures/entity/villager/profession_level/gold.png",
+      "files": [
+        {
+          "source": "textures/entity/villager/profession_level/gold.png",
+          "target": "assets/minecraft/textures/entity/villager/profession_level/gold.png"
+        }
+      ]
+    },
+    {
+      "id": "new-black-concrete",
+      "name": "Black Concrete",
+      "category": "Blocks",
+      "description": "Custom black concrete block texture.",
+      "preview": "textures/block/black_concrete.png",
+      "files": [
+        {
+          "source": "textures/block/black_concrete.png",
+          "target": "assets/minecraft/textures/block/black_concrete.png"
+        }
+      ]
+    },
+    {
+      "id": "new-elytra",
+      "name": "Elytra",
+      "category": "Items & Equipment",
+      "description": "Custom elytra wing texture.",
+      "preview": "textures/entity/equipment/elytra.png",
+      "files": [
+        {
+          "source": "textures/entity/equipment/elytra.png",
+          "target": "assets/minecraft/textures/entity/elytra.png"
+        }
+      ]
+    },
+    {
+      "id": "new-pigscene",
+      "name": "Pigscene Painting",
+      "category": "Paintings",
+      "description": "Custom pigscene painting texture.",
+      "preview": "textures/painting/pigscene.png",
+      "files": [
+        {
+          "source": "textures/painting/pigscene.png",
+          "target": "assets/minecraft/textures/painting/pigscene.png"
+        }
+      ]
+    },
+    {
+      "id": "new-rain",
+      "name": "Rain",
+      "category": "Environment",
+      "description": "Custom rain texture; compatibility varies by version.",
+      "preview": "textures/environment/rain.png",
+      "files": [
+        {
+          "source": "textures/environment/rain.png",
+          "target": "assets/minecraft/textures/environment/rain.png"
+        }
+      ]
+    },
+    {
+      "id": "new-turtle-egg-block",
+      "name": "Turtle Egg (Block)",
+      "category": "Blocks",
+      "description": "Alternate turtle egg block texture.",
+      "preview": "turtle_egg%20%281%29.png",
+      "files": [
+        {
+          "source": "turtle_egg%20%281%29.png",
+          "target": "assets/minecraft/textures/block/turtle_egg.png"
+        }
+      ]
+    },
+    {
+      "id": "new-turtle-layer-1",
+      "name": "Turtle Armor Layer 1",
+      "category": "Items & Equipment",
+      "description": "Custom turtle armor layer; verify version compatibility.",
+      "preview": "textures/entity/equipment/turtle_layer_1.png",
+      "files": [
+        {
+          "source": "textures/entity/equipment/turtle_layer_1.png",
+          "target": "assets/minecraft/textures/models/armor/turtle_layer_1.png"
+        }
+      ]
+    },
+    {
+      "id": "new-wither-entity",
+      "name": "Wither",
+      "category": "Entities",
+      "description": "Custom Wither mob texture.",
+      "preview": "textures/entity/wither/wither.png",
+      "files": [
+        {
+          "source": "textures/entity/wither/wither.png",
+          "target": "assets/minecraft/textures/entity/wither/wither.png"
+        }
+      ]
+    }
+  ]
+}
