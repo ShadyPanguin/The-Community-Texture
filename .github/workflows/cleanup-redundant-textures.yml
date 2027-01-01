@@ -1,0 +1,81 @@
+name: Cleanup redundant texture originals
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-redundant-textures.yml'
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/Development'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Development
+          persist-credentials: true
+      - name: Verify migrated copies and remove redundant originals
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, json, subprocess
+          root=pathlib.Path('.')
+          data=json.loads(pathlib.Path('textures.json').read_text())
+          referenced={entry['preview'] for entry in data['textures']}
+          for entry in data['textures']:
+              referenced.update(f['source'] for f in entry['files'])
+          for model in pathlib.Path('models').glob('*.json'):
+              obj=json.loads(model.read_text()); referenced.add(obj.get('texture',''))
+          for path in referenced:
+              if path and not pathlib.Path(path).is_file(): raise SystemExit('Missing required asset: '+path)
+          mapping={
+            'big_sea_turtle.png':'textures/entity/turtle/big_sea_turtle.png',
+            'turtle.png':'textures/entity/turtle/big_sea_turtle.png',
+            'black_concrete.png':'textures/block/black_concrete.png',
+            'carrot_on_a_stick.png':'textures/item/carrot_on_a_stick.png',
+            'clouds.png':'textures/environment/clouds.png',
+            'diamond.png':'textures/entity/villager/profession_level/diamond.png',
+            'elytra.png':'textures/entity/equipment/elytra.png',
+            'emerald.png':'textures/entity/villager/profession_level/emerald.png',
+            'gold.png':'textures/entity/villager/profession_level/gold.png',
+            'pigscene.png':'textures/painting/pigscene.png',
+            'rain-.png':'textures/environment/rain.png',
+            'turtle_egg (1).png':'textures/block/turtle_egg.png',
+            'turtle_egg_slightly_cracked.png':'textures/block/turtle_egg_slightly_cracked.png',
+            'turtle_egg_very_cracked.png':'textures/block/turtle_egg_very_cracked.png',
+            'turtle_helmet.png':'textures/item/turtle_helmet.png',
+            'turtle_helmet_layer_0.png':'textures/entity/equipment/turtle_helmet_layer_0.png',
+            'turtle_layer_1.png':'textures/entity/equipment/turtle_layer_1.png',
+            'turtle_scute.png':'textures/item/turtle_scute.png',
+            'wither.png':'textures/entity/wither/wither.png',
+            'textures/entities/diamond.png':'textures/entity/villager/profession_level/diamond.png',
+            'textures/entities/emerald.png':'textures/entity/villager/profession_level/emerald.png',
+            'textures/entities/gold.png':'textures/entity/villager/profession_level/gold.png',
+            'textures/entities/turtle.png':'textures/entity/turtle/big_sea_turtle.png',
+            'textures/items/carrot_on_a_stick.png':'textures/item/carrot_on_a_stick.png',
+            'textures/items/turtle_egg.png':'textures/item/turtle_egg.png',
+            'textures/items/turtle_helmet.png':'textures/item/turtle_helmet.png',
+            'textures/items/turtle_helmet_layer_0.png':'textures/entity/equipment/turtle_helmet_layer_0.png',
+            'textures/items/turtle_scute.png':'textures/item/turtle_scute.png'
+          }
+          def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+          for old,new in mapping.items():
+              if not pathlib.Path(old).exists():continue
+              if not pathlib.Path(new).exists() or sha(old)!=sha(new):raise SystemExit('Cannot delete unmatched copy: '+old+' -> '+new)
+              if old in referenced:raise SystemExit('Still referenced: '+old)
+          for old in mapping:
+              if pathlib.Path(old).exists():
+                  subprocess.run(['git','rm','--',old],check=True)
+          # Intentionally preserve unmatched/unique files: null.png, pigscene - Copy.png, turtle_egg.png and logo.png.
+          for path in ['textures/block/.gitkeep','textures/item/.gitkeep','textures/entity/wither/.gitkeep']:
+              if pathlib.Path(path).exists() and any(pathlib.Path(path).parent.glob('*.png')):
+                  subprocess.run(['git','rm','--',path],check=True)
+          PY
+      - name: Commit verified cleanup
+        run: |
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Remove verified redundant texture originals'
+            git push origin HEAD:Development
+          fi
