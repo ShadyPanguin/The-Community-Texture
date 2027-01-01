@@ -1,0 +1,36 @@
+name: Fix migrated turtle egg block path
+on:
+  push:
+    branches: [Development]
+    paths: ['.github/workflows/fix-turtle-egg-reference.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Development
+      - name: Correct encoded source reference
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('textures.json')
+          data=json.loads(p.read_text())
+          for item in data['textures']:
+              if item['id']=='new-turtle-egg-block':
+                  assert Path('textures/block/turtle_egg.png').is_file()
+                  item['preview']='textures/block/turtle_egg.png'
+                  for f in item['files']:
+                      f['source']='textures/block/turtle_egg.png'
+          p.write_text(json.dumps(data,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add textures.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Fix Turtle Egg Block preview after texture migration'
+            git push origin HEAD:Development
+          fi
