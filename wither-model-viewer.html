@@ -1,32 +1,30 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wither 3D geometry preview</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#29413d;color:#fff;font:13px system-ui}canvas{display:block;touch-action:none}#status{position:absolute;left:10px;bottom:8px;background:#142824dd;padding:5px 8px;border-radius:4px;pointer-events:none}</style></head><body><div id="status" role="status">Loading Wither geometry...</div><script type="module">
-const status=document.querySelector('#status');
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wither 3D Preview</title><style>html,body{margin:0;width:100%;height:100%;background:#29413d;color:#fff;font:13px system-ui;overflow:hidden}canvas{display:block;touch-action:none}#hud{position:absolute;left:10px;bottom:10px;right:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}button{border:1px solid #8ca59e;background:#162c29;color:white;border-radius:5px;padding:6px 9px;cursor:pointer}button:focus-visible{outline:2px solid white}#status{background:#142824e8;padding:6px;border-radius:4px}</style></head><body><div id="hud"><button id="reset" type="button">Reset view</button><button id="spin" type="button" aria-pressed="true">Pause rotation</button><span id="status" role="status">Loading Wither...</span></div><script type="module">
+const status=document.getElementById('status'),reset=document.getElementById('reset'),spin=document.getElementById('spin');
 try{
  const THREE=await import('https://'+'cdn.jsdelivr.net'+'/npm/three@0.183.2/build/three.module.js');
- const response=await fetch('models/wither-model.json');if(!response.ok)throw Error('Wither geometry file unavailable');
- const model=await response.json();if(!Array.isArray(model.parts))throw Error('Invalid model parts');
- const scene=new THREE.Scene();scene.background=new THREE.Color('#29413d');
- const wither=new THREE.Group();scene.add(wither);
- const materials=[new THREE.MeshLambertMaterial({color:'#35393e'}),new THREE.MeshLambertMaterial({color:'#262b30'}),new THREE.MeshLambertMaterial({color:'#42474d'})];
- for(const [index,spec] of model.parts.entries()){
-  const part=new THREE.Group();const [px,py,pz]=spec.pivot;part.position.set(px,-py,pz);wither.add(part);
-  for(const cuboid of spec.boxes){const [x,y,z]=cuboid.from,[w,h,d]=cuboid.size;
-   if(![x,y,z,w,h,d].every(Number.isFinite)||w<=0||h<=0||d<=0)continue;
-   const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),materials[index%materials.length]);mesh.position.set(x+w/2,-y-h/2,z+d/2);part.add(mesh);
+ const res=await fetch('models/wither-model.json');if(!res.ok)throw Error('Wither geometry missing');const model=await res.json();if(!Array.isArray(model.parts)||!model.parts.length)throw Error('Invalid Wither geometry');
+ const scene=new THREE.Scene();scene.background=new THREE.Color('#29413d');const root=new THREE.Group();scene.add(root);
+ const dark=new THREE.MeshLambertMaterial({color:0x30343b}),skull=new THREE.MeshLambertMaterial({color:0x444850}),detail=new THREE.MeshBasicMaterial({color:0x111418}),eye=new THREE.MeshBasicMaterial({color:0xe3e8e6});
+ function box(parent,w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m}
+ const heads=[];
+ for(const spec of model.parts){const p=new THREE.Group();const [px,py,pz]=spec.pivot;p.position.set(px,-py,pz);root.add(p);
+  for(const c of spec.boxes){const [x,y,z]=c.from,[w,h,d]=c.size;if(![x,y,z,w,h,d].every(Number.isFinite)||Math.min(w,h,d)<=0)throw Error('Invalid geometry values');box(p,w,h,d,x+w/2,-y-h/2,z+d/2,spec.name.includes('head')?skull:dark)}
+  if(spec.name.includes('head')){heads.push(p);const side=spec.name==='center_head'?8:6;const front=side/2+0.06;const scale=side/8;
+   // Front-facing facial details, not a substitute for the Minecraft entity texture atlas.
+   for(const x of [-1.7,1.7])box(p,1.3*scale,1.15*scale,.13,x*scale,0.65*scale,front,eye);
+   box(p,4.6*scale,.9*scale,.14,0,-1.35*scale,front,detail);
+   for(const x of [-1.45,0,1.45])box(p,.38*scale,.8*scale,.15,x*scale,-1.35*scale,front+.12,eye);
   }
  }
- // The model uses Minecraft-like down-positive Y. Recenter around its bounding box.
- const bounds=new THREE.Box3().setFromObject(wither);const center=bounds.getCenter(new THREE.Vector3());wither.position.sub(center);
- const size=bounds.getSize(new THREE.Vector3());const radius=Math.max(size.x,size.y,size.z)*0.72;
- const camera=new THREE.OrthographicCamera(-radius,radius,radius,-radius,0.1,300);camera.position.set(35,20,50);camera.lookAt(0,0,0);
- scene.add(new THREE.HemisphereLight(0xffffff,0x657b77,2));const light=new THREE.DirectionalLight(0xffffff,1.3);light.position.set(20,30,25);scene.add(light);
- const renderer=new THREE.WebGLRenderer({antialias:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));document.body.appendChild(renderer.domElement);
- function resize(){const w=Math.max(innerWidth,1),h=Math.max(innerHeight,1),aspect=w/h;camera.left=-radius*aspect;camera.right=radius*aspect;camera.top=radius;camera.bottom=-radius;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}addEventListener('resize',resize);resize();
- let dragging=false,lastX=0,lastY=0,tilt=0;const canvas=renderer.domElement;
- canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
- canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
- canvas.addEventListener('pointermove',e=>{if(!dragging)return;wither.rotation.y+=(e.clientX-lastX)*0.01;tilt=Math.max(-0.45,Math.min(0.45,tilt+(e.clientY-lastY)*0.006));wither.rotation.x=tilt;lastX=e.clientX;lastY=e.clientY});
- status.textContent='Wither geometry prototype (untextured) | Drag to rotate';
- renderer.setAnimationLoop(()=>{if(!dragging)wither.rotation.y+=0.0015;renderer.render(scene,camera)});
-}catch(error){console.error(error);status.textContent='3D viewer error: '+String(error.message||error).slice(0,120)}
+ const bounds=new THREE.Box3().setFromObject(root),center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());root.position.sub(center);const radius=Math.max(size.x,size.y,size.z)*.69;
+ const camera=new THREE.OrthographicCamera(-radius,radius,radius,-radius,.1,300);function home(){root.rotation.set(0,0,0);camera.position.set(30,14,55);camera.lookAt(0,0,0)}home();
+ scene.add(new THREE.HemisphereLight(0xffffff,0x6c7b83,2));const light=new THREE.DirectionalLight(0xffffff,1.4);light.position.set(20,30,35);scene.add(light);
+ const renderer=new THREE.WebGLRenderer({antialias:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));document.body.insertBefore(renderer.domElement,document.getElementById('hud'));
+ function resize(){const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight),a=w/h;camera.left=-radius*a;camera.right=radius*a;camera.top=radius;camera.bottom=-radius;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}addEventListener('resize',resize);resize();
+ let drag=false,lastX=0,lastY=0,playing=true;const canvas=renderer.domElement;
+ canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;root.rotation.y+=(e.clientX-lastX)*.01;root.rotation.x=Math.max(-.55,Math.min(.55,root.rotation.x+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY});
+ reset.addEventListener('click',home);spin.addEventListener('click',()=>{playing=!playing;spin.textContent=playing?'Pause rotation':'Resume rotation';spin.setAttribute('aria-pressed',String(playing))});
+ status.textContent='Interactive Wither geometry | Untextured prototype';renderer.setAnimationLoop(()=>{if(playing&&!drag)root.rotation.y+=.0015;renderer.render(scene,camera)});
+}catch(e){console.error(e);status.textContent='Viewer error: '+String(e.message||e).slice(0,110);reset.disabled=true;spin.disabled=true}
 </script></body></html>
