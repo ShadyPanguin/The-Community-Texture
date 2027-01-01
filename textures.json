@@ -182,10 +182,10 @@
       "name": "Turtle Egg (Block)",
       "category": "Blocks",
       "description": "Alternate turtle egg block texture.",
-      "preview": "turtle_egg%20%281%29.png",
+      "preview": "textures/block/turtle_egg.png",
       "files": [
         {
-          "source": "turtle_egg%20%281%29.png",
+          "source": "textures/block/turtle_egg.png",
           "target": "assets/minecraft/textures/block/turtle_egg.png"
         }
       ]
