@@ -12,13 +12,14 @@ const material=new THREE.MeshLambertMaterial({map:texture,transparent:true,alpha
 const scene=new THREE.Scene();scene.background=new THREE.Color('#29413d');const turtle=new THREE.Group();scene.add(turtle);
 for(const spec of model.parts){const part=new THREE.Group();const [px,py,pz]=spec.pivot;part.position.set(px,24-py,pz);const [rx,ry,rz]=spec.rotation||[0,0,0];part.rotation.set(-rx*Math.PI/180,ry*Math.PI/180,-rz*Math.PI/180);turtle.add(part);
 for(const cuboid of spec.boxes){const [x,y,z]=cuboid.from,[w,h,d]=cuboid.size,[u,v]=cuboid.uv;const geo=new THREE.BoxGeometry(w,h,d),uv=geo.getAttribute('uv');
-// Vanilla UV net, with the shell's top/bottom atlas panels assigned to their physical faces after body rotation.
+// BoxGeometry face order: +X, -X, +Y, -Y, +Z, -Z.
 const rects=[[u+d+w,v+d,d,h],[u,v+d,d,h],[u+d,v,w,d],[u+d+w,v,w,d],[u+d,v+d,w,h],[u+2*d+w,v+d,w,h]];
+// The body has -90 degrees X rotation: local +Z faces UP, local -Z faces DOWN.
+// In the shell UV net, the right-hand 19x20 panel is red seeded TOP;
+// the left-hand 19x20 panel is green rind UNDERSIDE.
 if(cuboid.name==='shell'){
-// Body rotates 90 degrees about X: local north becomes world top; local south becomes world bottom.
-// In this custom atlas the red seeded panel is at the far-right and green rind at the left.
-rects[5]=[u+2*d+w,v+d,w,h];
-rects[4]=[u+d,v+d,w,h];
+rects[4]=[u+2*d+w,v+d,w,h]; // +Z: red top
+rects[5]=[u+d,v+d,w,h]; // -Z: green underside
 }
 for(let face=0;face<6;face++){const [left,top,width,height]=rects[face];const corners=[[1,0],[0,0],[1,1],[0,1]];for(let k=0;k<4;k++){const [a,b]=corners[k];uv.setXY(face*4+k,(left+a*width)/W,1-(top+b*height)/H)}}uv.needsUpdate=true;
 const mesh=new THREE.Mesh(geo,material);mesh.position.set(x+w/2,-y-h/2,z+d/2);part.add(mesh)}}
