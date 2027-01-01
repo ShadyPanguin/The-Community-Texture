@@ -1,0 +1,90 @@
+name: Organize Minecraft textures
+on:
+  push:
+    branches: [Development]
+    paths: ['.github/workflows/organize-textures.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Development
+          persist-credentials: true
+      - name: Copy and verify PNGs, update references
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, shutil, json
+          root=Path('.')
+          # Prefer files already referenced by the gallery for canonical artwork.
+          paths={
+          'textures/items/carrot_on_a_stick.png':'textures/item/carrot_on_a_stick.png',
+          'textures/items/turtle_egg.png':'textures/item/turtle_egg.png',
+          'textures/items/turtle_helmet.png':'textures/item/turtle_helmet.png',
+          'textures/items/turtle_scute.png':'textures/item/turtle_scute.png',
+          'textures/items/turtle_helmet_layer_0.png':'textures/entity/equipment/turtle_helmet_layer_0.png',
+          'textures/entities/turtle.png':'textures/entity/turtle/big_sea_turtle.png',
+          'textures/entities/diamond.png':'textures/entity/villager/profession_level/diamond.png',
+          'textures/entities/emerald.png':'textures/entity/villager/profession_level/emerald.png',
+          'textures/entities/gold.png':'textures/entity/villager/profession_level/gold.png',
+          'black_concrete.png':'textures/block/black_concrete.png',
+          'turtle_egg (1).png':'textures/block/turtle_egg.png',
+          'turtle_egg_slightly_cracked.png':'textures/block/turtle_egg_slightly_cracked.png',
+          'turtle_egg_very_cracked.png':'textures/block/turtle_egg_very_cracked.png',
+          'elytra.png':'textures/entity/equipment/elytra.png',
+          'turtle_layer_1.png':'textures/entity/equipment/turtle_layer_1.png',
+          'wither.png':'textures/entity/wither/wither.png',
+          'rain-.png':'textures/environment/rain.png',
+          'pigscene.png':'textures/painting/pigscene.png',
+          'clouds.png':'textures/environment/clouds.png',
+          }
+          def hash(p):return hashlib.sha256(p.read_bytes()).digest()
+          for old,new in paths.items():
+              src,dst=root/old,root/new
+              if not src.is_file():continue
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              if dst.exists() and hash(src)!=hash(dst):raise RuntimeError(f'Conflicting texture at {new}')
+              if not dst.exists():shutil.copy2(src,dst)
+              assert hash(src)==hash(dst)
+          config=root/'textures.json'
+          data=json.loads(config.read_text())
+          for item in data['textures']:
+              for key in ['preview']:
+                  old=item.get(key,'')
+                  if old in paths:item[key]=paths[old]
+              for f in item['files']:
+                  old=f['source']
+                  if old in paths:f['source']=paths[old]
+              if item['id'] in ('new-wither-painting','new-wither-entity'):
+                  item.update(id='new-wither-entity',name='Wither',category='Entities',description='Custom Wither mob texture.')
+                  item['files'][0]['target']='assets/minecraft/textures/entity/wither/wither.png'
+          config.write_text(json.dumps(data,indent=2)+'\n')
+          # Update viewer/model references without changing their locations.
+          for file in ['wither-model-viewer.html','models/turtle-model.json','models/wither-model.json']:
+              p=root/file
+              if p.exists():
+                  text=p.read_text()
+                  text=text.replace("'wither.png'","'textures/entity/wither/wither.png'")
+                  text=text.replace('"wither.png"','"textures/entity/wither/wither.png"')
+                  text=text.replace('textures/entities/turtle.png','textures/entity/turtle/big_sea_turtle.png')
+                  p.write_text(text)
+          # Verify every gallery image source resolves before committing.
+          for item in data['textures']:
+              for f in [item['preview']]+[v['source'] for v in item['files']]:
+                  from urllib.parse import unquote
+                  if not (root/unquote(f)).is_file():raise RuntimeError('Missing gallery texture: '+f)
+          PY
+      - name: Commit organized files on Development
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add textures textures.json wither-model-viewer.html models
+          if ! git diff --cached --quiet; then
+            git commit -m 'Copy textures into Minecraft folders and update gallery references'
+            git push origin HEAD:Development
+          fi

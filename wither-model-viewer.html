@@ -2,7 +2,7 @@
 const status=document.querySelector('#status');try{
 const THREE=await import('https://'+'cdn.jsdelivr.net'+'/npm/three@0.183.2/build/three.module.js');
 const response=await fetch('models/wither-model.json');if(!response.ok)throw Error('Model JSON missing');const model=await response.json();
-const img=await new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>fail(Error('wither.png missing'));i.src='wither.png'});
+const img=await new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>fail(Error('wither.png missing'));i.src='textures/entity/wither/wither.png'});
 const W=img.naturalWidth,H=img.naturalHeight;if(W!==64||H!==64)throw Error('Expected 64x64 Wither atlas');
 const texture=new THREE.Texture(img);texture.needsUpdate=true;texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;texture.generateMipmaps=false;
 const mat=new THREE.MeshLambertMaterial({map:texture,transparent:true,alphaTest:.1,side:THREE.DoubleSide});const scene=new THREE.Scene();scene.background=new THREE.Color('#29413d');const root=new THREE.Group();scene.add(root);

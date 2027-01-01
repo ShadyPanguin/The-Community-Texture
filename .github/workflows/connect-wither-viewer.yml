@@ -1,0 +1,52 @@
+name: Connect Wither 3D gallery
+on:
+  push:
+    paths:
+      - '.github/workflows/connect-wither-viewer.yml'
+permissions:
+  contents: write
+jobs:
+  connect:
+    if: github.ref == 'refs/heads/Development'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Development
+      - name: Connect viewer and verify assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          page=Path('index.html');s=page.read_text()
+          marker='<script src="wither-gallery.js" defer></script>'
+          if marker not in s:
+              needle='<script src="turtle-gallery.js" defer></script>'
+              if needle not in s:raise SystemExit('Gallery script anchor missing')
+              s=s.replace(needle,needle+marker)
+              page.write_text(s)
+          viewer=Path('wither-model-viewer.html');s=viewer.read_text()
+          ready="status.textContent='Wither textured preview';"
+          if 'wither-3d-ready' not in s:
+              if ready not in s:raise SystemExit('Viewer ready anchor missing')
+              s=s.replace(ready,ready+"parent.postMessage({type:'wither-3d-ready'},location.origin);")
+              error="status.textContent='3D error: '+String(e.message||e).slice(0,100)"
+              if error not in s:raise SystemExit('Viewer error anchor missing')
+              s=s.replace(error,error+";parent.postMessage({type:'wither-3d-error',message:String(e.message||e)},location.origin)")
+              viewer.write_text(s)
+          config=json.loads(Path('textures.json').read_text())
+          assert any(t['name']=='Wither' for t in config['textures'])
+          assert Path('textures/entity/wither/wither.png').is_file()
+          assert Path('models/wither-model.json').is_file()
+          assert Path('wither-gallery.js').is_file()
+          PY
+      - name: Commit integration
+        run: |
+          git add index.html wither-model-viewer.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Display interactive Wither viewer in gallery'
+            git push origin HEAD:Development
+          fi
