@@ -1,0 +1,16 @@
+{
+  "name": "Wither",
+  "status": "geometry-prototype",
+  "textureSize": [64, 64],
+  "texture": null,
+  "coordinateSystem": "Minecraft-style: x right, y down, z toward viewer",
+  "notes": "Geometry-only prototype. No mob texture assigned: existing wither.png is catalogued as a painting. UV mapping must be validated against an actual Wither entity atlas before enabling textured rendering.",
+  "parts": [
+    {"name":"center_head","pivot":[0,4,0],"boxes":[{"from":[-4,-4,-4],"size":[8,8,8]}]},
+    {"name":"left_head","pivot":[-10,4,0],"boxes":[{"from":[-3,-3,-3],"size":[6,6,6]}]},
+    {"name":"right_head","pivot":[10,4,0],"boxes":[{"from":[-3,-3,-3],"size":[6,6,6]}]},
+    {"name":"shoulders","pivot":[0,12,0],"boxes":[{"from":[-10,-1,-1],"size":[20,3,3]}]},
+    {"name":"spine","pivot":[0,13,0],"boxes":[{"from":[-1,0,-1],"size":[2,13,2]}]},
+    {"name":"ribcage","pivot":[0,15,0],"boxes":[{"from":[-6,0,-1],"size":[12,2,2]},{"from":[-5,4,-1],"size":[10,2,2]},{"from":[-4,8,-1],"size":[8,2,2]}]}
+  ]
+}
