@@ -1,0 +1,30 @@
+name: Revert club feature
+on:
+  push:
+    branches: [Development]
+    paths: ['.github/workflows/revert-club.yml']
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Development
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html');s=p.read_text()
+          # A previous workflow accidentally appended a second entire HTML document.
+          s=s.split('\n<!doctype html>',1)[0]
+          s=s.replace('<script src="club.js" defer></script>','')
+          assert s.count('<!doctype html>')==1
+          assert 'club.js' not in s
+          p.write_text(s+'\n')
+          PY
+          git rm -f --ignore-unmatch club.js club-members.json .github/workflows/install-club-sidebar.yml
+          git add index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || (git commit -m 'Revert Join Our Club changes and restore original layout' && git push origin HEAD:Development)
