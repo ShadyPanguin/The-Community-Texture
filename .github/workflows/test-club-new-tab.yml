@@ -1,0 +1,37 @@
+name: Test direct Twitch links on Development
+on:
+  push:
+    branches: [Development]
+    paths: ['.github/workflows/test-club-new-tab.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Development
+      - name: Copy club layout and use native new-tab anchors
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import urllib.request
+          url='https://<scrubbed-url-domain>/ShadyPanguin/The-Community-Texture/main/club.js'
+          source=urllib.request.urlopen(url,timeout=20).read().decode()
+          # Use a normal anchor to the destination, not window.open or a blank intermediate tab.
+          source=source.replace("link.href='https://<scrubbed-url-domain>'+encodeURIComponent(username);", "link.href='https://<scrubbed-url-domain>'+encodeURIComponent(username);link.target='_blank';link.rel='noopener noreferrer';")
+          assert "link.target='_blank'" in source
+          Path('club.js').write_text(source)
+          p=Path('index.html');s=p.read_text();s=s.split('\n<!doctype html>',1)[0]
+          tag='<script src="club.js" defer></script>'
+          if tag not in s:
+              assert '</body>' in s
+              s=s.replace('</body>',tag+'</body>',1)
+          assert s.count(tag)==1
+          p.write_text(s+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add club.js index.html
+          git diff --cached --quiet || (git commit -m 'Test direct new-tab Twitch anchors on Development' && git push origin HEAD:Development)
