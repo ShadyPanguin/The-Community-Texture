@@ -1,0 +1,34 @@
+name: Fix turtle helmet exports
+on:
+  push:
+    branches: [Development]
+    paths: ['.github/workflows/fix-turtle-helmet.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Development
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          cfg=Path('textures.json');data=json.loads(cfg.read_text().split('\n{\"siteName\"')[0]);data['textures']=[t for t in data['textures'] if t['id']!='new-turtle-layer-1']
+          for t in data['textures']:
+              if t['id']=='turtle-helmet':
+                  t['description']='Custom turtle helmet icon and worn turtle_layer_1 texture.'
+                  t['files']=[{'source':'textures/item/turtle_helmet.png','target':'assets/minecraft/textures/item/turtle_helmet.png'}, {'source':'textures/entity/equipment/turtle_layer_1.png','target':'assets/minecraft/textures/entity/equipment/humanoid/turtle_scute.png','legacyTarget':'assets/minecraft/textures/models/armor/turtle_layer_1.png'}]
+          assert Path('textures/entity/equipment/turtle_layer_1.png').is_file()
+          cfg.write_text(json.dumps(data,indent=2)+'\n')
+          p=Path('index.html');s=p.read_text();old="if(files.has(f.target))throw Error('Two selections use the same file: '+f.target);let r=await fetch(f.source);if(!r.ok)throw Error('Missing texture: '+f.source);files.set(f.target,new Uint8Array(await r.arrayBuffer()))"
+          new="let target=f.legacyTarget&&$('#mcVersion').value==='1.20.1'?f.legacyTarget:f.target;if(files.has(target))throw Error('Two selections use the same file: '+target);let r=await fetch(f.source);if(!r.ok)throw Error('Missing texture: '+f.source);files.set(target,new Uint8Array(await r.arrayBuffer()))"
+          assert old in s
+          s=s.replace(old,new,1);p.write_text(s)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html textures.json
+          git diff --cached --quiet || (git commit -m 'Use turtle_layer_1 for equipped turtle helmet with version-specific paths' && git push origin HEAD:Development)
