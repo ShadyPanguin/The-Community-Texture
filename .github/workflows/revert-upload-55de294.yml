@@ -1,0 +1,50 @@
+name: Remove accidental upload 55de294
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/revert-upload-55de294.yml']
+permissions:
+  contents: write
+jobs:
+  remove-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Remove only files added in specified commit and not subsequently modified
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          commit='55de2943dc77631c4d4a81bfff721bc5f9ed0629'
+          def git(*args):
+              return subprocess.check_output(['git',*args],text=True).strip()
+          subprocess.check_call(['git','merge-base','--is-ancestor',commit,'HEAD'])
+          paths=git('diff-tree','--no-commit-id','--name-only','--diff-filter=A','-r',commit).splitlines()
+          if not paths: raise SystemExit('No added files found; refusing cleanup')
+          removed=[]; skipped=[]
+          for path in paths:
+              p=Path(path)
+              if not p.is_file(): continue
+              original=git('rev-parse',f'{commit}:{path}')
+              current=git('hash-object','--',path)
+              if original != current:
+                  skipped.append(path)
+                  continue
+              p.unlink()
+              removed.append(path)
+          if skipped:
+              raise SystemExit('Some uploaded files were modified after upload; no commit will be made: '+repr(skipped))
+          print('Removed',len(removed),'files from upload commit')
+          PY
+      - name: Commit removal to main
+        run: |
+          git add -u
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Remove files introduced by accidental upload 55de294'
+            git push origin HEAD:main
+          fi
