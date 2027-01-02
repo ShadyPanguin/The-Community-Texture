@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:stick"
+          ],
+          "predicates": {
+            "minecraft:custom_data": {
+              "mixedcandles_wax_stick": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "mixedcandles:wax_use"
+  }
+}
