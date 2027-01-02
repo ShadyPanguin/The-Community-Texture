@@ -1,2 +1,0 @@
-execute as @e[type=minecraft:block_display,tag=mc_display,tag=mc_slot1,distance=..0.2] run data merge entity @s {start_interpolation:0,interpolation_duration:40,transformation:{translation:[-0.36000f,0f,-0.69000f]}}
-execute as @e[type=minecraft:block_display,tag=mc_display,tag=mc_slot2,distance=..0.2] run data merge entity @s {start_interpolation:0,interpolation_duration:40,transformation:{translation:[-0.36000f,0f,-0.36000f]}}

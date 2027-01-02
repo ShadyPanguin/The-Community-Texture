@@ -1,6 +1,0 @@
-execute as @e[type=minecraft:block_display,tag=mc_display,tag=mc_slot1,distance=..0.2] run data merge entity @s {start_interpolation:0,interpolation_duration:6,transformation:{translation:[-0.67385f,0f,-0.46198f]}}
-execute as @e[type=minecraft:block_display,tag=mc_display,tag=mc_slot2,distance=..0.2] run data merge entity @s {start_interpolation:0,interpolation_duration:6,transformation:{translation:[-0.55397f,0f,-0.09302f]}}
-execute as @e[type=minecraft:block_display,tag=mc_display,tag=mc_slot3,distance=..0.2] run data merge entity @s {start_interpolation:0,interpolation_duration:6,transformation:{translation:[-0.16603f,0f,-0.09302f]}}
-execute as @e[type=minecraft:block_display,tag=mc_display,tag=mc_slot4,distance=..0.2] run data merge entity @s {start_interpolation:0,interpolation_duration:6,transformation:{translation:[-0.04615f,0f,-0.46198f]}}
-execute as @e[type=minecraft:block_display,tag=mc_display,tag=mc_slot5,distance=..0.2] run data merge entity @s {start_interpolation:0,interpolation_duration:6,transformation:{translation:[-0.36000f,0f,-0.69000f]}}
-execute as @e[type=minecraft:block_display,tag=mc_display,tag=mc_slot6,distance=..0.2] run data merge entity @s {start_interpolation:0,interpolation_duration:6,transformation:{translation:[-0.36000f,0f,-0.36000f]}}
